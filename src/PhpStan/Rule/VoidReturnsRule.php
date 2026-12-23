@@ -25,8 +25,9 @@ use Rasuvaeff\Understudy\PhpStan\Internal\SpecifiedCall;
  * `Internal\BuilderType`) and the complaint is made here, where it can say
  * what to do instead.
  *
- * A specification of a void method is perfectly normal — it is `returns()`
- * beside one that is not, because nothing observes the value.
+ * A specification of a void method is perfectly normal, and so is `returns(null)`
+ * on it. Any other value is refused by the core at run time, because nothing
+ * could observe it.
  *
  * @implements Rule<MethodCall>
  *
@@ -52,8 +53,8 @@ final class VoidReturnsRule implements Rule
         }
 
         // Anywhere on the chain, not only directly on the verb:
-        // `when(...)->times(2)->returns(null)` and `->then()->returns(null)`
-        // make the same claim as `when(...)->returns(null)`, and reading only
+        // `when(...)->times(2)->returns(1)` and `->then()->returns(1)`
+        // make the same claim as `when(...)->returns(1)`, and reading only
         // the immediate receiver found a `MethodCall` there and gave up — the
         // blindness `FluentCardinalityRule` had for `times()` until 0.5.0.
         $specification = $node->var;
@@ -78,6 +79,12 @@ final class VoidReturnsRule implements Rule
             return [];
         }
 
+        // `returns(null)` is the core's own way to say "this call does nothing":
+        // PHP reads a void call as null, so that value is what is observed.
+        if ($this->answersOnlyNull($node, $scope)) {
+            return [];
+        }
+
         $returnType = SpecifiedCall::of($closure, $scope)?->returnType();
 
         if (!$returnType instanceof VoidType) {
@@ -87,12 +94,25 @@ final class VoidReturnsRule implements Rule
         return [
             RuleErrorBuilder::message(
                 'This understudy specification cannot work: the specified method returns void, '
-                . 'so no value of it is ever observed. Drop returns(), or use answers() when the '
-                . 'point is the side effect.',
+                . 'so no value of it is ever observed. Use returns(null) to answer with nothing, or '
+                . 'answers() when the point is the side effect.',
             )
                 ->identifier(self::IDENTIFIER)
                 ->line($node->getStartLine())
                 ->build(),
         ];
+    }
+
+    private function answersOnlyNull(MethodCall $node, Scope $scope): bool
+    {
+        $arguments = $node->getArgs();
+
+        foreach ($arguments as $argument) {
+            if ($argument->unpack || !$scope->getType($argument->value)->isNull()->yes()) {
+                return false;
+            }
+        }
+
+        return $arguments !== [];
     }
 }

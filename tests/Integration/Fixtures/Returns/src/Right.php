@@ -38,6 +38,26 @@ final class Right
         });
     }
 
+    public function aVoidMethodAnswersWithNull(): void
+    {
+        $gate = Understudy::for(Gate::class);
+        $close = static function () use ($gate): void {
+            $gate->close();
+        };
+
+        // The core's idiom for "do nothing", on every link of the chain.
+        when(static function () use ($gate): void {
+            $gate->close();
+        })->returns(null);
+        when(static function () use ($gate): void {
+            $gate->close();
+        })->times(2)->returns(null);
+        when(static function () use ($gate): void {
+            $gate->close();
+        })->throws(new \RuntimeException('closed'))->then()->returns(null, null);
+        when($close)->returns(null);
+    }
+
     public function literalAnswersThatFit(): void
     {
         $gate = Understudy::for(Gate::class);

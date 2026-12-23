@@ -79,7 +79,8 @@ project never names one.
   `count()` an array or an object, `which()`/`whichProperty()` an object;
   `instanceOf(Foo::class)` written out and a `Captor<Foo>`'s `capture()` need
   an object not of a class unrelated to `Foo`. Interfaces are never judged.
-- `understudy.returns` — `returns()` on a method declared `void`.
+- `understudy.returns` — `returns()` with anything but `null` on a method
+  declared `void`.
 - `understudy.rest` — a suggestion, not a mistake: three or more `Arg::any()`
   at the end of a specified call can be one `Arg::rest()`. Only where
   equivalent: never for a variadic method, a named or unpacked argument, or a
