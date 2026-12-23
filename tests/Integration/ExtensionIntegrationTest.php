@@ -163,20 +163,22 @@ final class ExtensionIntegrationTest
     {
         $report = $this->analyse('Returns');
 
-        // Seven of the ten are not our own rules at all: filling in the
-        // builder's template parameter is all the extension does there, and
-        // PHPStan checks `returns()` and `answers()` against it on its own.
-        // The other three are the one the parameter cannot carry — a void
-        // method, whose `WhenBuilder<void>` nobody could satisfy — written
-        // directly on the verb and past a `times()` and a `then()` link,
-        // which the rule used to walk straight past. A non-numeric string on
-        // `: int` and `true` on `: false` are among the seven: definite
-        // mismatches the parameter already carries, at every level that
-        // checks argument types, so no rule of ours repeats them.
-        Assert::same($this->countIn($report, 'Wrong.php'), 10);
+        // None of these is a rule of ours: filling in the builder's template
+        // parameter is all the extension does here, and PHPStan checks
+        // `returns()` and `answers()` against it on its own. A non-numeric
+        // string on `: int` and `true` on `: false` are among them: definite
+        // mismatches the parameter already carries, at every level that checks
+        // argument types, so no rule of ours repeats them.
         Assert::same(
             array_count_values($this->identifiersIn($report, 'Wrong.php')),
-            ['argument.type' => 7, 'understudy.returns' => 3],
+            ['argument.type' => 7],
+        );
+
+        // A value on a void method: directly on the verb, past a `times()` and
+        // a `then()` link, and behind a null in a sequence.
+        Assert::same(
+            array_count_values($this->identifiersIn($report, 'WrongVoid.php'))['understudy.returns'] ?? 0,
+            4,
         );
 
         // Answers that fit, and the shapes the extension declines to judge.

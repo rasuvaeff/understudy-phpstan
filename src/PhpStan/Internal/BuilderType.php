@@ -15,9 +15,9 @@ use PHPStan\Type\VoidType;
 /**
  * The builder type a specification really produces.
  *
- * The core declares `when(): WhenBuilder<mixed>`, and it has no choice: the
- * method being specified is only known from the closure that makes the call.
- * With `mixed` the template parameter buys nothing, so `returns('oops')` on a
+ * The core declares `when(): WhenBuilder<mixed>` before 1.2 and takes the
+ * parameter from the closure's return type since; the method being specified
+ * is still only known from the call the closure makes. With `mixed` the template parameter buys nothing, so `returns('oops')` on a
  * `: ?Book` method type-checks.
  *
  * Filling the parameter in is all this needs to do. `WhenBuilder<TReturn>`
