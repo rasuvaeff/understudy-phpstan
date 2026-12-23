@@ -43,9 +43,6 @@ final class HoistedMatcherCollector implements Collector
             return null;
         }
 
-        $start = $value->getStartFilePos();
-        $end = $value->getEndFilePos();
-
-        return $start <= $end ? [$start, $end] : [$end, $start];
+        return [$value->getStartFilePos(), $value->getEndFilePos()];
     }
 }

@@ -89,7 +89,7 @@ final readonly class DoubleType
             return null;
         }
 
-        $resolved = ltrim(ResolvedName::of($value->class), '\\');
+        $resolved = ResolvedName::of($value->class);
 
         return $resolved === '' ? null : $resolved;
     }

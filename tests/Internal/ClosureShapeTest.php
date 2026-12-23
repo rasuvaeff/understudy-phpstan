@@ -45,6 +45,16 @@ final class ClosureShapeTest
     }
 
     /**
+     * What is not a closure literal is counted as the one call it may be.
+     */
+    public function countsWhatItCannotReadAsOneCall(): void
+    {
+        $shape = ClosureShape::of(Parse::expression('$specification;'));
+
+        Assert::same([$shape->methodCalls, $shape->staticCalls, $shape->candidateCalls], [1, 0, 1]);
+    }
+
+    /**
      * The complaints are asserted whole. A message is what a user acts on,
      * and every half of a concatenation in one is a mutant a `contains()`
      * cannot see.

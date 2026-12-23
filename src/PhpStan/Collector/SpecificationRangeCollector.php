@@ -39,9 +39,6 @@ final class SpecificationRangeCollector implements Collector
             return null;
         }
 
-        $start = $node->getStartFilePos();
-        $end = $node->getEndFilePos();
-
-        return $start <= $end ? [$start, $end] : [$end, $start];
+        return [$node->getStartFilePos(), $node->getEndFilePos()];
     }
 }

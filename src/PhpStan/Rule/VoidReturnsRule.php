@@ -5,10 +5,9 @@ declare(strict_types=1);
 namespace Rasuvaeff\Understudy\PhpStan\Rule;
 
 use PhpParser\Node;
-use PhpParser\Node\Expr\FuncCall;
+use PhpParser\Node\Expr\CallLike;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\NullsafeMethodCall;
-use PhpParser\Node\Expr\StaticCall;
 use PhpParser\Node\Identifier;
 use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
@@ -63,17 +62,10 @@ final class VoidReturnsRule implements Rule
             $specification = $specification->var;
         }
 
-        if (!$specification instanceof FuncCall && !$specification instanceof StaticCall) {
-            return [];
-        }
-
         $verb = SpecificationExpr::verbOf($specification);
-
-        if ($verb !== 'when' && $verb !== 'expect') {
-            return [];
-        }
-
-        $closure = $specification->getArgs()[0]->value ?? null;
+        $closure = $specification instanceof CallLike && ($verb === 'when' || $verb === 'expect')
+            ? $specification->getArgs()[0]->value ?? null
+            : null;
 
         if ($closure === null) {
             return [];
