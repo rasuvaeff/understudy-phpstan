@@ -1,0 +1,139 @@
+Edges/src/Calls.php:25 understudy.matcherLeak: `Arg::int()` is a matcher, and this is a real call. A matcher only means something inside when(), expect(), expectSequence(), verify(), calls(), lastCall() or verifySequence(); anywhere else it is passed to the code as a value.
+Edges/src/Calls.php:26 understudy.matcherLeak: `Arg::int()` is a matcher, and this is a real call. A matcher only means something inside when(), expect(), expectSequence(), verify(), calls(), lastCall() or verifySequence(); anywhere else it is passed to the code as a value.
+Edges/src/Calls.php:39 understudy.matcherLeak: `Arg::int()` is a matcher, and this is a real call. A matcher only means something inside when(), expect(), expectSequence(), verify(), calls(), lastCall() or verifySequence(); anywhere else it is passed to the code as a value.
+Edges/src/Calls.php:42 understudy.matcherLeak: `capture()` is a matcher, and this is a real call. A captor records only inside when(), expect(), expectSequence() or verify(); anywhere else its matcher is passed to the code as a value.
+Edges/src/Calls.php:62 argument.type
+Edges/src/Calls.php:63 arguments.count
+Edges/src/Calls.php:68 understudy.cardinality: This understudy specification cannot work: no run satisfies at least 5 calls and at most 2. Did the bounds get swapped?
+Edges/src/Calls.php:69 understudy.cardinality: This understudy specification cannot work: no run satisfies at least 5 calls and at most 2. Did the bounds get swapped?
+Edges/src/Calls.php:70 understudy.cardinality: This understudy specification cannot work: no run satisfies at least 5 calls and at most 2. Did the bounds get swapped?
+Edges/src/Calls.php:71 understudy.cardinality: This understudy specification cannot work: no run satisfies at least 5 calls and at most 2. Did the bounds get swapped?
+Edges/src/Calls.php:92 understudy.matcher: This understudy specification cannot work: `Arg::int()` matches a value of type int, and this parameter accepts string. No argument can satisfy both, so the specification can never match.
+Edges/src/Calls.php:92 understudy.matcher: This understudy specification cannot work: `Arg::string()` matches a value of type string, and this parameter accepts int. No argument can satisfy both, so the specification can never match.
+Edges/src/Calls.php:94 arguments.count
+Edges/src/Calls.php:96 understudy.rest: The last 3 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Edges/src/Calls.php:97 understudy.rest: The last 3 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Edges/src/Calls.php:107 arguments.count
+Edges/src/Calls.php:121 understudy.matcher: This understudy specification cannot work: `Arg::instanceOf()` matches a value of type Fixture\Edges\Book, and this parameter accepts Fixture\Edges\Pen. No argument can satisfy both, so the specification can never match.
+Edges/src/Calls.php:122 understudy.matcher: This understudy specification cannot work: `capture()` matches a value of type Fixture\Edges\Book, and this parameter accepts Fixture\Edges\Pen. No argument can satisfy both, so the specification can never match.
+Edges/src/Calls.php:124 class.notFound
+Edges/src/Calls.php:125 argument.type
+Edges/src/Calls.php:127 argument.type
+Edges/src/Calls.php:129 argument.type
+Edges/src/Calls.php:129 understudy.closure: This understudy specification cannot work: the closure makes 2 calls, and a specification describes exactly one. Split it, or hoist the calls that are not being specified out of the closure.
+Edges/src/Calls.php:130 understudy.closure: This understudy specification cannot work: the closure makes 2 calls, and a specification describes exactly one. Split it, or hoist the calls that are not being specified out of the closure.
+Edges/src/Calls.php:131 arguments.count
+Edges/src/Calls.php:131 understudy.closure: This understudy specification cannot work: the closure makes 2 calls, and a specification describes exactly one. Split it, or hoist the calls that are not being specified out of the closure.
+Edges/src/Calls.php:133 argument.type
+Edges/src/Contracts.php:105 arguments.count
+Edges/src/EdgesVoid.php:25 understudy.returns: This understudy specification cannot work: the specified method returns void, so no value of it is ever observed. Use returns(null) to answer with nothing, or answers() when the point is the side effect.
+Edges/src/EdgesVoid.php:28 understudy.returns: This understudy specification cannot work: the specified method returns void, so no value of it is ever observed. Use returns(null) to answer with nothing, or answers() when the point is the side effect.
+Edges/src/EdgesVoid.php:31 understudy.returns: This understudy specification cannot work: the specified method returns void, so no value of it is ever observed. Use returns(null) to answer with nothing, or answers() when the point is the side effect.
+Edges/src/EdgesVoid.php:37 arguments.count
+Edges/src/StaticAnswers.php:13 argument.type
+Edges/src/Types.php:21 phpstan.dumpType: Dumped type: Rasuvaeff\Understudy\WhenBuilder<int>
+Edges/src/Types.php:22 phpstan.dumpType: Dumped type: Rasuvaeff\Understudy\ExpectBuilder<int>
+Edges/src/Types.php:23 phpstan.dumpType: Dumped type: Rasuvaeff\Understudy\WhenBuilder<int>
+Edges/src/Types.php:24 phpstan.dumpType: Dumped type: Rasuvaeff\Understudy\ExpectBuilder<int>
+Edges/src/Types.php:25 phpstan.dumpType: Dumped type: Rasuvaeff\Understudy\WhenBuilder<mixed>
+Edges/src/Types.php:26 phpstan.dumpType: Dumped type: Rasuvaeff\Understudy\WhenBuilder<mixed>
+Edges/src/Types.php:27 phpstan.dumpType: Dumped type: Rasuvaeff\Understudy\WhenBuilder<mixed>
+Edges/src/Types.php:27 arguments.count
+Edges/src/Types.php:35 phpstan.dumpType: Dumped type: Fixture\Edges\Gate
+Edges/src/Types.php:36 phpstan.dumpType: Dumped type: Fixture\Edges\Audit&Fixture\Edges\Gate
+Edges/src/Types.php:37 phpstan.dumpType: Dumped type: Fixture\Edges\Audit&Fixture\Edges\Pen
+Edges/src/Types.php:39 phpstan.dumpType: Dumped type: object
+Edges/src/Types.php:40 phpstan.dumpType: Dumped type: Fixture\Edges\Gate
+Edges/src/Types.php:41 phpstan.dumpType: Dumped type: Fixture\Edges\Gate
+Edges/src/Types.php:42 class.notFound
+Edges/src/Types.php:42 phpstan.dumpType: Dumped type: Fixture\Edges\Gate
+Edges/src/Types.php:43 phpstan.dumpType: Dumped type: Fixture\Edges\Gate
+Edges/src/Types.php:44 phpstan.dumpType: Dumped type: Fixture\Edges\Audit&Fixture\Edges\Gate
+Edges/src/Types.php:45 phpstan.dumpType: Dumped type: Fixture\Edges\Gate
+Edges/src/Types.php:45 argument.type
+Edges/src/Types.php:46 phpstan.dumpType: Dumped type: Fixture\Edges\Gate
+Edges/src/Types.php:47 phpstan.dumpType: Dumped type: Fixture\Edges\Gate
+Edges/src/Types.php:47 argument.type
+Edges/src/Types.php:48 phpstan.dumpType: Dumped type: Fixture\Edges\Gate
+Edges/src/Types.php:66 phpstan.dumpType: Dumped type: array{sut: Fixture\Edges\Wired, doubles: array{gate: Fixture\Edges\Gate, clock: Fixture\Edges\Clock}}
+Edges/src/Types.php:67 phpstan.dumpType: Dumped type: array{sut: Fixture\Edges\Wired, doubles: array{clock: Fixture\Edges\Clock}}
+Edges/src/Types.php:68 phpstan.dumpType: Dumped type: array{sut: Fixture\Edges\Wired, doubles: array{gate: Fixture\Edges\Gate}}
+Edges/src/Types.php:69 phpstan.dumpType: Dumped type: array{sut: Fixture\Edges\Wired, doubles: array{gate: Fixture\Edges\Gate, clock?: Fixture\Edges\Clock}}
+Edges/src/Types.php:70 phpstan.dumpType: Dumped type: array{sut: Fixture\Edges\Wired, doubles: array{gate?: Fixture\Edges\Gate, clock?: Fixture\Edges\Clock}}
+Edges/src/Types.php:71 phpstan.dumpType: Dumped type: array{sut: Fixture\Edges\Wired, doubles: array{gate?: Fixture\Edges\Gate, clock?: Fixture\Edges\Clock}}
+Edges/src/Types.php:72 phpstan.dumpType: Dumped type: array{sut: Fixture\Edges\Wired, doubles: array{gate?: Fixture\Edges\Gate, clock?: Fixture\Edges\Clock}}
+Edges/src/Types.php:73 phpstan.dumpType: Dumped type: array{sut: Fixture\Edges\Wired, doubles: array{gate?: Fixture\Edges\Gate, clock?: Fixture\Edges\Clock}}
+Edges/src/Types.php:74 phpstan.dumpType: Dumped type: array{sut: Fixture\Edges\Wired, doubles: array{gate?: Fixture\Edges\Gate}}
+Edges/src/Types.php:78 phpstan.dumpType: Dumped type: array{sut: object, doubles: array<string, object>}
+Edges/src/Types.php:78 arguments.count
+Edges/src/Types.php:79 phpstan.dumpType: Dumped type: array{sut: object, doubles: array<string, object>}
+Edges/src/Types.php:80 class.notFound
+Edges/src/Types.php:80 phpstan.dumpType: Dumped type: array<string, object>
+Edges/src/Types.php:81 phpstan.dumpType: Dumped type: array<string, object>
+Edges/src/Types.php:82 phpstan.dumpType: Dumped type: array<string, object>
+Edges/src/Types.php:83 phpstan.dumpType: Dumped type: array<string, object>
+Kinds/src/Wrong.php:23 understudy.matcher: This understudy specification cannot work: `Arg::instanceOf()` matches a value of type Fixture\Kinds\Pen, and this parameter accepts Fixture\Kinds\Book. No argument can satisfy both, so the specification can never match.
+Kinds/src/Wrong.php:30 understudy.matcher: This understudy specification cannot work: `Arg::instanceOf()` matches a value of type Fixture\Kinds\Pen, and this parameter accepts Fixture\Kinds\Book|null. No argument can satisfy both, so the specification can never match.
+Kinds/src/Wrong.php:37 understudy.matcher: This understudy specification cannot work: `Arg::instanceOf()` matches a value of type Fixture\Kinds\Book, and this parameter accepts int. No argument can satisfy both, so the specification can never match.
+Kinds/src/Wrong.php:44 understudy.matcher: This understudy specification cannot work: `Arg::which()` matches a value of type object, and this parameter accepts string. No argument can satisfy both, so the specification can never match.
+Kinds/src/Wrong.php:51 understudy.matcher: This understudy specification cannot work: `Arg::containing()` matches a value of type array, and this parameter accepts int. No argument can satisfy both, so the specification can never match.
+Kinds/src/Wrong.php:59 understudy.matcher: This understudy specification cannot work: `Arg::containing()` matches a value of type array, and this parameter accepts Fixture\Kinds\Book. No argument can satisfy both, so the specification can never match.
+Kinds/src/Wrong.php:66 understudy.matcher: This understudy specification cannot work: `Arg::count()` matches a value of type array|Countable, and this parameter accepts string. No argument can satisfy both, so the specification can never match.
+Kinds/src/Wrong.php:74 understudy.matcher: This understudy specification cannot work: `capture()` matches a value of type Fixture\Kinds\Pen, and this parameter accepts Fixture\Kinds\Book. No argument can satisfy both, so the specification can never match.
+Matchers/src/Wrong.php:18 argument.type
+Matchers/src/Wrong.php:25 method.notFound
+Matchers/src/Wrong.php:32 understudy.matcher: This understudy specification cannot work: `Arg::int()` matches a value of type int, and this parameter accepts string. No argument can satisfy both, so the specification can never match.
+Matchers/src/Wrong.php:39 understudy.matcherLeak: `Arg::int()` is a matcher, and this is a real call. A matcher only means something inside when(), expect(), expectSequence(), verify(), calls(), lastCall() or verifySequence(); anywhere else it is passed to the code as a value.
+Matchers/src/Wrong.php:53 understudy.matcherLeak: `Arg::rest()` is a matcher, and this is a real call. A matcher only means something inside when(), expect(), expectSequence(), verify(), calls(), lastCall() or verifySequence(); anywhere else it is passed to the code as a value.
+Matchers/src/Wrong.php:61 understudy.matcherLeak: `capture()` is a matcher, and this is a real call. A captor records only inside when(), expect(), expectSequence() or verify(); anywhere else its matcher is passed to the code as a value.
+Matchers/src/Wrong.php:68 understudy.matcherLeak: `Arg::int()` is a matcher, and this is a real call. A matcher only means something inside when(), expect(), expectSequence(), verify(), calls(), lastCall() or verifySequence(); anywhere else it is passed to the code as a value.
+Matchers/src/Wrong.php:76 understudy.matcherLeak: `capture()` is a matcher, and this is a real call. A captor records only inside when(), expect(), expectSequence() or verify(); anywhere else its matcher is passed to the code as a value.
+Matchers/src/Wrong.php:89 understudy.matcher: This understudy specification cannot work: `Arg::int()` matches a value of type int, and this parameter accepts string. No argument can satisfy both, so the specification can never match.
+Misuse/src/Wrong.php:26 understudy.matcher: This understudy specification cannot work: `Arg::string()` matches a value of type string, and this parameter accepts int. No argument can satisfy both, so the specification can never match.
+Misuse/src/Wrong.php:34 understudy.matcher: This understudy specification cannot work: `Arg::string()` matches a value of type string, and this parameter accepts int. No argument can satisfy both, so the specification can never match.
+Misuse/src/Wrong.php:48 understudy.matcher: This understudy specification cannot work: `Arg::int()` matches a value of type int, and this parameter accepts DateTimeImmutable. No argument can satisfy both, so the specification can never match.
+Misuse/src/Wrong.php:55 understudy.closure: This understudy specification cannot work: the closure makes no call on a double, so there is nothing to specify. Call the method you mean: when(fn () => $double->method($argument)).
+Misuse/src/Wrong.php:62 understudy.closure: This understudy specification cannot work: the closure makes 2 calls, and a specification describes exactly one. Split it, or hoist the calls that are not being specified out of the closure.
+Misuse/src/Wrong.php:69 understudy.cardinality: This understudy specification cannot work: no run satisfies at least 5 calls and at most 2. Did the bounds get swapped?
+Misuse/src/Wrong.php:77 understudy.cardinality: This understudy specification cannot work: `never: true` says the call never happened, and `times` says how often it did. Keep the one you mean.
+Misuse/src/Wrong.php:85 understudy.cardinality: This understudy specification cannot work: `times` is an exact count, so a `minimum` or `maximum` beside it has nothing left to constrain. Use one or the other.
+Misuse/src/Wrong.php:97 understudy.matcher: This understudy specification cannot work: `Arg::string()` matches a value of type string, and this parameter accepts int. No argument can satisfy both, so the specification can never match.
+Misuse/src/Wrong.php:110 understudy.matcher: This understudy specification cannot work: `Arg::string()` matches a value of type string, and this parameter accepts int. No argument can satisfy both, so the specification can never match.
+Misuse/src/Wrong.php:124 understudy.cardinality: This understudy specification cannot work: no run satisfies at least 5 calls and at most 2. Did the bounds get swapped?
+Misuse/src/Wrong.php:125 understudy.cardinality: This understudy specification cannot work: no run satisfies at least 9 calls and at most 3. Did the bounds get swapped?
+Misuse/src/Wrong.php:126 understudy.cardinality: This understudy specification cannot work: no run satisfies at least 5 calls and at most 2. Did the bounds get swapped?
+Misuse/src/Wrong.php:127 understudy.cardinality: This understudy specification cannot work: no run satisfies at least 5 calls and at most 2. Did the bounds get swapped?
+Misuse/src/Wrong.php:128 understudy.cardinality: This understudy specification cannot work: no run satisfies at least 5 calls and at most 2. Did the bounds get swapped?
+Misuse/src/Wrong.php:139 understudy.closure: This understudy specification cannot work: the closure makes no call on a double, so there is nothing to specify. Call the method you mean: when(fn () => $double->method($argument)).
+Rest/src/Aliased.php:21 understudy.rest: The last 3 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Rest/src/Suggested.php:32 understudy.rest: The last 4 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Rest/src/Suggested.php:39 understudy.rest: The last 3 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Rest/src/Suggested.php:46 understudy.rest: The last 3 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Rest/src/Suggested.php:51 understudy.rest: The last 4 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Rest/src/Suggested.php:58 understudy.rest: The last 3 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Rest/src/Suggested.php:59 understudy.rest: The last 3 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Rest/src/Suggested.php:60 understudy.rest: The last 3 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Rest/src/Suggested.php:67 understudy.rest: The last 3 arguments are all `Arg::any()` and can be one `Arg::rest()`. The method has no variadic parameter, so `rest()` matches exactly the same calls and says outright that the arguments from here on do not matter.
+Returns/src/Wrong.php:22 argument.type
+Returns/src/Wrong.php:29 argument.type
+Returns/src/Wrong.php:38 argument.type
+Returns/src/Wrong.php:47 argument.type
+Returns/src/Wrong.php:60 argument.type
+Returns/src/Wrong.php:67 argument.type
+Returns/src/Wrong.php:74 argument.type
+Returns/src/WrongVoid.php:28 understudy.returns: This understudy specification cannot work: the specified method returns void, so no value of it is ever observed. Use returns(null) to answer with nothing, or answers() when the point is the side effect.
+Returns/src/WrongVoid.php:42 understudy.returns: This understudy specification cannot work: the specified method returns void, so no value of it is ever observed. Use returns(null) to answer with nothing, or answers() when the point is the side effect.
+Returns/src/WrongVoid.php:51 understudy.returns: This understudy specification cannot work: the specified method returns void, so no value of it is ever observed. Use returns(null) to answer with nothing, or answers() when the point is the side effect.
+Returns/src/WrongVoid.php:60 understudy.returns: This understudy specification cannot work: the specified method returns void, so no value of it is ever observed. Use returns(null) to answer with nothing, or answers() when the point is the side effect.
+Targets/src/Wrong.php:27 understudy.matcher: This understudy specification cannot work: `Arg::string()` matches a value of type string, and this parameter accepts int. No argument can satisfy both, so the specification can never match.
+Targets/src/Wrong.php:32 argument.type
+Targets/src/Wrong.php:39 understudy.matcher: This understudy specification cannot work: `Arg::int()` matches a value of type int, and this parameter accepts string. No argument can satisfy both, so the specification can never match.
+Targets/src/Wrong.php:46 argument.type
+Wire/src/Wrong.php:15 offsetAccess.notFound
+Wire/src/Wrong.php:22 method.notFound
+Wire/src/Wrong.php:38 method.notFound
+Wire/src/Wrong.php:50 offsetAccess.notFound
+Wire/src/Wrong.php:63 offsetAccess.notFound
+Wire/src/Wrong.php:70 offsetAccess.notFound
+Wire/src/Wrong.php:77 offsetAccess.notFound
+Wire/src/Wrong.php:88 offsetAccess.notFound

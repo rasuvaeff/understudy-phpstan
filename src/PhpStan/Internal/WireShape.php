@@ -163,14 +163,14 @@ final readonly class WireShape
      *
      * @param array<Arg> $arguments
      *
-     * @return array{definite: array<string, true>, possible: array<string, true>, open: bool}
+     * @return array{definite: array<array-key, true>, possible: array<array-key, true>, open: bool}
      */
     private function overrides(array $arguments, Scope $scope): array
     {
         $open = ['definite' => [], 'possible' => [], 'open' => true];
         $argument = null;
 
-        foreach (array_values($arguments) as $position => $candidate) {
+        foreach ($arguments as $position => $candidate) {
             if ($candidate->unpack) {
                 return $open;
             }
@@ -192,7 +192,7 @@ final readonly class WireShape
             return $open;
         }
 
-        /** @var array<string, true>|null $definite */
+        /** @var array<array-key, true>|null $definite */
         $definite = null;
         $possible = [];
 
@@ -200,7 +200,7 @@ final readonly class WireShape
             $always = [];
 
             foreach ($array->getKeyTypes() as $index => $keyType) {
-                $key = (string) $keyType->getValue();
+                $key = $keyType->getValue();
                 $possible[$key] = true;
 
                 if (!$array->isOptionalKey($index)) {

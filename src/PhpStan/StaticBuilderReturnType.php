@@ -50,7 +50,7 @@ final readonly class StaticBuilderReturnType implements DynamicStaticMethodRetur
     #[\Override]
     public function isStaticMethodSupported(MethodReflection $methodReflection): bool
     {
-        $name = strtolower($methodReflection->getName());
+        $name = $methodReflection->getName();
 
         return $name === 'wire' || $name === 'for' || isset(self::BUILDERS[$name]);
     }
@@ -61,7 +61,7 @@ final readonly class StaticBuilderReturnType implements DynamicStaticMethodRetur
         StaticCall $methodCall,
         Scope $scope,
     ): ?Type {
-        $name = strtolower($methodReflection->getName());
+        $name = $methodReflection->getName();
         $arguments = $methodCall->getArgs();
 
         if ($name === 'for') {
@@ -72,8 +72,6 @@ final readonly class StaticBuilderReturnType implements DynamicStaticMethodRetur
             return $this->wireShape->of($arguments, $scope);
         }
 
-        $builder = self::BUILDERS[$name] ?? null;
-
-        return $builder === null ? null : BuilderType::of($arguments, $builder, $scope);
+        return BuilderType::of($arguments, self::BUILDERS[$name], $scope);
     }
 }

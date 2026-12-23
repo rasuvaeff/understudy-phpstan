@@ -40,12 +40,10 @@ final class BuilderReturnType implements DynamicFunctionReturnTypeExtension
         FuncCall $functionCall,
         Scope $scope,
     ): ?Type {
-        $builder = self::BUILDERS[strtolower($functionReflection->getName())] ?? null;
-
-        if ($builder === null) {
-            return null;
-        }
-
-        return BuilderType::of($functionCall->getArgs(), $builder, $scope);
+        return BuilderType::of(
+            $functionCall->getArgs(),
+            self::BUILDERS[strtolower($functionReflection->getName())],
+            $scope,
+        );
     }
 }

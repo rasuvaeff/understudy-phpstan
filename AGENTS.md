@@ -89,6 +89,17 @@ make release-check
   inside PHPStan. A unit test that builds an `ObjectType` and expects a
   message will die on it — that pairing belongs in a fixture project, and
   `MatcherKindTest` says so where the case would have gone.
+- **The rules are mutated through an in-process PHPStan.** Coverage does not
+  follow the child process of `ExtensionIntegrationTest`, so
+  `ExtensionAnalysisTest` runs the analyser inside the test
+  (`tests/Support/InProcessPhpStan.php`) over every fixture project at once and
+  compares the reports with `tests/Integration/Fixtures/expected.txt`. A new
+  branch in a rule needs its line in a fixture (`Edges` is the place for one
+  that tells two decisions apart) and its line in `expected.txt`; a changed
+  line there is a changed behaviour, so read it before accepting it. Never
+  remember a report between tests: Infection runs only the tests that cover the
+  mutated line, and a remembered report hides the mutant. A new class in `src/`
+  is added to that test's `#[Covers]`.
 - **The `phpstan/phpstan` constraint is `^2.2.2`, and that is what can be
   proved.** `rector/rector` requires `^2.2.2` itself, so nothing in this
   package's dev graph — `composer build`, `Prefer lowest`, the integration

@@ -53,7 +53,7 @@ final class ArgReturnType implements DynamicStaticMethodReturnTypeExtension
         // and everything read off it — `last()`, `all()`, the class of its
         // `capture()` — was lost. Its matcher is `capture()`, which
         // `CaptorReturnType` types instead.
-        return strtolower($methodReflection->getName()) !== 'captor';
+        return $methodReflection->getName() !== 'captor';
     }
 
     #[\Override]

@@ -1,0 +1,7 @@
+# Every fixture project at once, for `ExtensionAnalysisTest`.
+includes:
+    - ../../../extension.neon
+
+parameters:
+    understudy:
+        suggestRest: true

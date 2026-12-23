@@ -37,6 +37,10 @@ final class MatcherLeakRule implements Rule
 {
     public const string IDENTIFIER = 'understudy.matcherLeak';
 
+    private const string MATCHER_LEAK = '`Arg::%s()` is a matcher, and this is a real call. A matcher only means something inside when(), expect(), expectSequence(), verify(), calls(), lastCall() or verifySequence(); anywhere else it is passed to the code as a value.';
+
+    private const string CAPTURE_LEAK = '`capture()` is a matcher, and this is a real call. A captor records only inside when(), expect(), expectSequence() or verify(); anywhere else its matcher is passed to the code as a value.';
+
     #[\Override]
     public function getNodeType(): string
     {
@@ -78,10 +82,7 @@ final class MatcherLeakRule implements Rule
                 }
 
                 $errors[] = RuleErrorBuilder::message(sprintf(
-                    '`Arg::%s()` is a matcher, and this is a real call. A matcher only means '
-                    . 'something inside when(), expect(), expectSequence(), verify(), calls(), '
-                    . 'lastCall() or verifySequence(); anywhere else it is passed to the code '
-                    . 'as a value.',
+                    self::MATCHER_LEAK,
                     $matcher,
                 ))
                     ->identifier(self::IDENTIFIER)
@@ -101,9 +102,7 @@ final class MatcherLeakRule implements Rule
                 }
 
                 $errors[] = RuleErrorBuilder::message(
-                    '`capture()` is a matcher, and this is a real call. A captor records only '
-                    . 'inside when(), expect(), expectSequence() or verify(); anywhere else its '
-                    . 'matcher is passed to the code as a value.',
+                    self::CAPTURE_LEAK,
                 )
                     ->identifier(self::IDENTIFIER)
                     ->file($file)

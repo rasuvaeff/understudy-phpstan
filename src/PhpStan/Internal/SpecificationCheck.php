@@ -7,6 +7,7 @@ namespace Rasuvaeff\Understudy\PhpStan\Internal;
 use PhpParser\Node\Arg;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\ArrowFunction;
+use PhpParser\Node\Expr\CallLike;
 use PhpParser\Node\Expr\ClassConstFetch;
 use PhpParser\Node\Expr\Closure;
 use PhpParser\Node\Expr\FuncCall;
@@ -61,7 +62,7 @@ final class SpecificationCheck
         Scope $scope,
         ReflectionProvider $reflection,
     ): array {
-        $arguments = array_values($call->getArgs());
+        $arguments = $call->getArgs();
         $closures = self::closuresOf($arguments);
 
         if ($closures === []) {
@@ -79,7 +80,7 @@ final class SpecificationCheck
         }
 
         if ($verb === 'verify') {
-            $problem = Cardinality::verifyProblem(Cardinality::namedLiterals($arguments));
+            $problem = Cardinality::verifyProblem(Cardinality::namedLiterals(array_values($arguments)));
 
             if ($problem !== null) {
                 $errors[] = self::error($problem, self::CARDINALITY_IDENTIFIER, $call->getStartLine());
@@ -113,12 +114,9 @@ final class SpecificationCheck
 
         foreach (array_values($specified->call->getArgs()) as $position => $argument) {
             $parameter = $parameters[$position] ?? null;
-
-            if ($parameter === null) {
-                continue;
-            }
-
-            $problem = self::matcherProblem($argument->value, $parameter->getType(), $scope, $reflection);
+            $problem = $parameter === null
+                ? null
+                : self::matcherProblem($argument->value, $parameter->getType(), $scope, $reflection);
 
             if ($problem !== null) {
                 $errors[] = self::error(
@@ -142,11 +140,11 @@ final class SpecificationCheck
      *
      * @return list<IdentifierRuleError>
      */
-    public static function restSuggestions(FuncCall|StaticCall $call, Scope $scope): array
+    public static function restSuggestions(CallLike $call, Scope $scope): array
     {
         $errors = [];
 
-        foreach (self::closuresOf(array_values($call->getArgs())) as $closure) {
+        foreach (self::closuresOf($call->getArgs()) as $closure) {
             $specified = SpecifiedCall::of($closure, $scope);
 
             if ($specified instanceof SpecifiedCall) {
@@ -165,16 +163,21 @@ final class SpecificationCheck
      * in its first. The non-closure arguments of `verify()` are the
      * cardinality.
      *
-     * @param list<Arg> $arguments
+     * @param array<Arg> $arguments
      *
      * @return list<Expr>
      */
     private static function closuresOf(array $arguments): array
     {
-        return array_values(array_filter(
-            array_map(static fn(Arg $argument): Expr => $argument->value, $arguments),
-            static fn(Expr $value): bool => $value instanceof Closure || $value instanceof ArrowFunction,
-        ));
+        $closures = [];
+
+        foreach ($arguments as $argument) {
+            if ($argument->value instanceof Closure || $argument->value instanceof ArrowFunction) {
+                $closures[] = $argument->value;
+            }
+        }
+
+        return $closures;
     }
 
     /**
@@ -300,7 +303,7 @@ final class SpecificationCheck
             return null;
         }
 
-        $class = ltrim(ResolvedName::of($expression->class), '\\');
+        $class = ResolvedName::of($expression->class);
 
         return $class === '' ? null : $class;
     }

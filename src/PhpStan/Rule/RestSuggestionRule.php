@@ -6,8 +6,6 @@ namespace Rasuvaeff\Understudy\PhpStan\Rule;
 
 use PhpParser\Node;
 use PhpParser\Node\Expr\CallLike;
-use PhpParser\Node\Expr\FuncCall;
-use PhpParser\Node\Expr\StaticCall;
 use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use Rasuvaeff\Understudy\PhpStan\Internal\SpecificationCheck;
@@ -36,10 +34,6 @@ final readonly class RestSuggestionRule implements Rule
     #[\Override]
     public function processNode(Node $node, Scope $scope): array
     {
-        if (!$node instanceof FuncCall && !$node instanceof StaticCall) {
-            return [];
-        }
-
         return SpecificationExpr::verbOf($node) === null ? [] : SpecificationCheck::restSuggestions($node, $scope);
     }
 }

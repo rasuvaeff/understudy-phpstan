@@ -97,7 +97,7 @@ final class FluentCardinalityRule implements Rule
 
         foreach ($call->getArgs() as $argument) {
             if ($argument->name instanceof Identifier) {
-                match (strtolower($argument->name->toString())) {
+                match ($argument->name->toString()) {
                     'minimum' => $minimum = $this->literalInt($argument),
                     'maximum' => $maximum = $this->literalInt($argument),
                     default => null,
@@ -118,9 +118,9 @@ final class FluentCardinalityRule implements Rule
         return [$minimum, $maximum];
     }
 
-    private function literalInt(?Arg $argument): ?int
+    private function literalInt(Arg $argument): ?int
     {
-        $value = $argument?->value;
+        $value = $argument->value;
 
         return $value instanceof Int_ ? $value->value : null;
     }
